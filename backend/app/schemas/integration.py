@@ -1,5 +1,6 @@
+from typing import Any, Dict, Optional
+
 from pydantic import BaseModel
-from typing import Optional, Dict, Any
 
 
 class GoogleSheetsLeadIn(BaseModel):
@@ -8,6 +9,7 @@ class GoogleSheetsLeadIn(BaseModel):
     Known keys are mapped to client fields; anything else is
     folded into the notes field so no data is silently dropped.
     """
+
     business_name: Optional[str] = None
     name: Optional[str] = None  # fallback if form uses "Name" instead of business name
     contact_person: Optional[str] = None

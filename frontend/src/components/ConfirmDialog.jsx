@@ -1,7 +1,16 @@
-import Modal from './Modal'
-import { AlertTriangle } from 'lucide-react'
+import Modal from './Modal';
+import { AlertTriangle } from 'lucide-react';
 
-export default function ConfirmDialog({ open, onClose, onConfirm, title = 'Are you sure?', description, confirmLabel = 'Confirm', danger = true, loading = false }) {
+export default function ConfirmDialog({
+  open,
+  onClose,
+  onConfirm,
+  title = 'Are you sure?',
+  description,
+  confirmLabel = 'Confirm',
+  danger = true,
+  loading = false,
+}) {
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="max-w-sm">
       <div className="flex gap-3">
@@ -11,7 +20,9 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title = 'Are y
         <p className="text-sm text-gray-600 dark:text-gray-400">{description}</p>
       </div>
       <div className="mt-6 flex justify-end gap-3">
-        <button className="btn-secondary" onClick={onClose}>Cancel</button>
+        <button className="btn-secondary" onClick={onClose}>
+          Cancel
+        </button>
         <button
           className={danger ? 'btn-danger' : 'btn-primary'}
           onClick={onConfirm}
@@ -21,5 +32,5 @@ export default function ConfirmDialog({ open, onClose, onConfirm, title = 'Are y
         </button>
       </div>
     </Modal>
-  )
+  );
 }

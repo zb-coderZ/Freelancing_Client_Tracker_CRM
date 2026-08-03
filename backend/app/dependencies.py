@@ -1,8 +1,9 @@
-from fastapi import Depends, Header, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
+from typing import Optional
+
 from bson import ObjectId
 from bson.errors import InvalidId
-from typing import Optional
+from fastapi import Depends, Header, HTTPException, status
+from fastapi.security import OAuth2PasswordBearer
 
 from app.database import users_collection
 from app.utils.security import decode_access_token

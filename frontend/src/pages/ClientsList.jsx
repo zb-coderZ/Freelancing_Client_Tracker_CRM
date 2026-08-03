@@ -1,33 +1,33 @@
-import { useEffect, useState, useCallback } from 'react'
-import { Plus, Users } from 'lucide-react'
-import toast from 'react-hot-toast'
-import SearchFilterBar from '../components/SearchFilterBar'
-import ClientTable from '../components/ClientTable'
-import Pagination from '../components/Pagination'
-import EmptyState from '../components/EmptyState'
-import { TableSkeleton } from '../components/LoadingSkeleton'
-import ClientFormModal from '../components/ClientFormModal'
-import ConfirmDialog from '../components/ConfirmDialog'
-import { getClients, deleteClient } from '../api/services'
+import { useEffect, useState, useCallback } from 'react';
+import { Plus, Users } from 'lucide-react';
+import toast from 'react-hot-toast';
+import SearchFilterBar from '../components/SearchFilterBar';
+import ClientTable from '../components/ClientTable';
+import Pagination from '../components/Pagination';
+import EmptyState from '../components/EmptyState';
+import { TableSkeleton } from '../components/LoadingSkeleton';
+import ClientFormModal from '../components/ClientFormModal';
+import ConfirmDialog from '../components/ConfirmDialog';
+import { getClients, deleteClient } from '../api/services';
 
 export default function ClientsList() {
-  const [clients, setClients] = useState([])
-  const [total, setTotal] = useState(0)
-  const [loading, setLoading] = useState(true)
-  const [page, setPage] = useState(1)
-  const [sortBy, setSortBy] = useState('created_at')
-  const [sortOrder, setSortOrder] = useState('desc')
-  const [filters, setFilters] = useState({ search: '', status: '', category: '', city: '' })
+  const [clients, setClients] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [sortBy, setSortBy] = useState('created_at');
+  const [sortOrder, setSortOrder] = useState('desc');
+  const [filters, setFilters] = useState({ search: '', status: '', category: '', city: '' });
 
-  const [formOpen, setFormOpen] = useState(false)
-  const [editingClient, setEditingClient] = useState(null)
-  const [deleteTarget, setDeleteTarget] = useState(null)
-  const [deleting, setDeleting] = useState(false)
+  const [formOpen, setFormOpen] = useState(false);
+  const [editingClient, setEditingClient] = useState(null);
+  const [deleteTarget, setDeleteTarget] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
-  const limit = 10
+  const limit = 10;
 
   const fetchClients = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     try {
       const res = await getClients({
         search: filters.search || undefined,
@@ -38,51 +38,57 @@ export default function ClientsList() {
         sort_order: sortOrder,
         page,
         limit,
-      })
-      setClients(res.data.items)
-      setTotal(res.data.total)
+      });
+      setClients(res.data.items);
+      setTotal(res.data.total);
     } catch {
-      toast.error('Failed to load clients')
+      toast.error('Failed to load clients');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [filters, sortBy, sortOrder, page])
+  }, [filters, sortBy, sortOrder, page]);
 
   useEffect(() => {
-    setPage(1)
-  }, [filters])
+    setPage(1);
+  }, [filters]);
 
   useEffect(() => {
-    fetchClients()
-  }, [fetchClients])
+    fetchClients();
+  }, [fetchClients]);
 
   const handleSort = (key) => {
     if (sortBy === key) {
-      setSortOrder((o) => (o === 'asc' ? 'desc' : 'asc'))
+      setSortOrder((o) => (o === 'asc' ? 'desc' : 'asc'));
     } else {
-      setSortBy(key)
-      setSortOrder('asc')
+      setSortBy(key);
+      setSortOrder('asc');
     }
-  }
+  };
 
-  const handleEdit = (client) => { setEditingClient(client); setFormOpen(true) }
-  const handleAdd = () => { setEditingClient(null); setFormOpen(true) }
+  const handleEdit = (client) => {
+    setEditingClient(client);
+    setFormOpen(true);
+  };
+  const handleAdd = () => {
+    setEditingClient(null);
+    setFormOpen(true);
+  };
 
   const confirmDelete = async () => {
-    setDeleting(true)
+    setDeleting(true);
     try {
-      await deleteClient(deleteTarget.id)
-      toast.success('Client deleted')
-      setDeleteTarget(null)
-      fetchClients()
+      await deleteClient(deleteTarget.id);
+      toast.success('Client deleted');
+      setDeleteTarget(null);
+      fetchClients();
     } catch {
-      toast.error('Failed to delete client')
+      toast.error('Failed to delete client');
     } finally {
-      setDeleting(false)
+      setDeleting(false);
     }
-  }
+  };
 
-  const totalPages = Math.max(1, Math.ceil(total / limit))
+  const totalPages = Math.max(1, Math.ceil(total / limit));
 
   return (
     <div className="space-y-6">
@@ -107,7 +113,11 @@ export default function ClientsList() {
               icon={Users}
               title="No clients found"
               description="Try adjusting your filters, or add your first client to get started."
-              action={<button onClick={handleAdd} className="btn-primary"><Plus className="h-4 w-4" /> Add Client</button>}
+              action={
+                <button onClick={handleAdd} className="btn-primary">
+                  <Plus className="h-4 w-4" /> Add Client
+                </button>
+              }
             />
           </div>
         ) : (
@@ -142,5 +152,5 @@ export default function ClientsList() {
         loading={deleting}
       />
     </div>
-  )
+  );
 }

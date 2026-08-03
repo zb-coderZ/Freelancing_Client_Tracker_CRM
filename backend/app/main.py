@@ -1,12 +1,12 @@
 from fastapi import FastAPI, Request, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from fastapi.exceptions import RequestValidationError
 from pymongo.errors import PyMongoError
 
 from app.config import settings
 from app.database import ensure_indexes
-from app.routers import auth, clients, followups, activities, dashboard, profile, integrations
+from app.routers import activities, auth, clients, dashboard, followups, integrations, profile
 
 app = FastAPI(
     title="Freelance Client Tracker API",

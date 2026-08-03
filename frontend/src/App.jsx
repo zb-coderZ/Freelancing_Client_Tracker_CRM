@@ -1,16 +1,16 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
-import { Toaster } from 'react-hot-toast'
-import Login from './pages/Login'
-import Register from './pages/Register'
-import Dashboard from './pages/Dashboard'
-import ClientsList from './pages/ClientsList'
-import ClientDetails from './pages/ClientDetails'
-import Followups from './pages/Followups'
-import Settings from './pages/Settings'
-import Profile from './pages/Profile'
-import NotFound from './pages/NotFound'
-import DashboardLayout from './layouts/DashboardLayout'
-import ProtectedRoute from './components/ProtectedRoute'
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import ClientsList from './pages/ClientsList';
+import ClientDetails from './pages/ClientDetails';
+import Followups from './pages/Followups';
+import Settings from './pages/Settings';
+import Profile from './pages/Profile';
+import NotFound from './pages/NotFound';
+import DashboardLayout from './layouts/DashboardLayout';
+import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
   return (
@@ -39,5 +39,5 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>
-  )
+  );
 }

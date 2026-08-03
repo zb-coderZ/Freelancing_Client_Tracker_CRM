@@ -1,105 +1,123 @@
-import { useEffect, useState, useCallback } from 'react'
-import { useParams, useNavigate, Link } from 'react-router-dom'
-import toast from 'react-hot-toast'
+import { useEffect, useState, useCallback } from 'react';
+import { useParams, useNavigate, Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import {
-  ArrowLeft, Pencil, Trash2, Phone, MessageCircle, Mail, MapPin, Globe,
-  Plus, CalendarPlus, StickyNote,
-} from 'lucide-react'
-import StatusBadge from '../components/StatusBadge'
-import ConfirmDialog from '../components/ConfirmDialog'
-import ClientFormModal from '../components/ClientFormModal'
-import Modal from '../components/Modal'
-import EmptyState from '../components/EmptyState'
-import { getClient, deleteClient, getNotes, addNote, createFollowup } from '../api/services'
+  ArrowLeft,
+  Pencil,
+  Trash2,
+  Phone,
+  MessageCircle,
+  Mail,
+  MapPin,
+  Globe,
+  Plus,
+  CalendarPlus,
+  StickyNote,
+} from 'lucide-react';
+import StatusBadge from '../components/StatusBadge';
+import ConfirmDialog from '../components/ConfirmDialog';
+import ClientFormModal from '../components/ClientFormModal';
+import Modal from '../components/Modal';
+import EmptyState from '../components/EmptyState';
+import { getClient, deleteClient, getNotes, addNote, createFollowup } from '../api/services';
 
 export default function ClientDetails() {
-  const { id } = useParams()
-  const navigate = useNavigate()
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-  const [client, setClient] = useState(null)
-  const [notes, setNotes] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [editOpen, setEditOpen] = useState(false)
-  const [deleteOpen, setDeleteOpen] = useState(false)
-  const [noteOpen, setNoteOpen] = useState(false)
-  const [followupOpen, setFollowupOpen] = useState(false)
-  const [noteText, setNoteText] = useState('')
-  const [followupDate, setFollowupDate] = useState('')
-  const [followupNote, setFollowupNote] = useState('')
-  const [saving, setSaving] = useState(false)
+  const [client, setClient] = useState(null);
+  const [notes, setNotes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [editOpen, setEditOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
+  const [followupOpen, setFollowupOpen] = useState(false);
+  const [noteText, setNoteText] = useState('');
+  const [followupDate, setFollowupDate] = useState('');
+  const [followupNote, setFollowupNote] = useState('');
+  const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () => {
-    setLoading(true)
+    setLoading(true);
     try {
-      const [clientRes, notesRes] = await Promise.all([getClient(id), getNotes(id)])
-      setClient(clientRes.data)
-      setNotes(notesRes.data)
+      const [clientRes, notesRes] = await Promise.all([getClient(id), getNotes(id)]);
+      setClient(clientRes.data);
+      setNotes(notesRes.data);
     } catch {
-      toast.error('Failed to load client')
-      navigate('/clients')
+      toast.error('Failed to load client');
+      navigate('/clients');
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [id, navigate])
+  }, [id, navigate]);
 
-  useEffect(() => { load() }, [load])
+  useEffect(() => {
+    load();
+  }, [load]);
 
   const handleDelete = async () => {
     try {
-      await deleteClient(id)
-      toast.success('Client deleted')
-      navigate('/clients')
+      await deleteClient(id);
+      toast.success('Client deleted');
+      navigate('/clients');
     } catch {
-      toast.error('Failed to delete client')
+      toast.error('Failed to delete client');
     }
-  }
+  };
 
   const handleAddNote = async () => {
-    if (!noteText.trim()) return
-    setSaving(true)
+    if (!noteText.trim()) return;
+    setSaving(true);
     try {
-      await addNote(id, { message: noteText })
-      setNoteText('')
-      setNoteOpen(false)
-      toast.success('Note added')
-      load()
+      await addNote(id, { message: noteText });
+      setNoteText('');
+      setNoteOpen(false);
+      toast.success('Note added');
+      load();
     } catch {
-      toast.error('Failed to add note')
+      toast.error('Failed to add note');
     } finally {
-      setSaving(false)
+      setSaving(false);
     }
-  }
+  };
 
   const handleAddFollowup = async () => {
     if (!followupDate) {
-      toast.error('Please select a date')
-      return
+      toast.error('Please select a date');
+      return;
     }
-    setSaving(true)
+    setSaving(true);
     try {
-      await createFollowup({ client_id: id, follow_up_date: followupDate, reminder_note: followupNote })
-      setFollowupDate('')
-      setFollowupNote('')
-      setFollowupOpen(false)
-      toast.success('Follow-up scheduled')
+      await createFollowup({
+        client_id: id,
+        follow_up_date: followupDate,
+        reminder_note: followupNote,
+      });
+      setFollowupDate('');
+      setFollowupNote('');
+      setFollowupOpen(false);
+      toast.success('Follow-up scheduled');
     } catch {
-      toast.error('Failed to schedule follow-up')
+      toast.error('Failed to schedule follow-up');
     } finally {
-      setSaving(false)
+      setSaving(false);
     }
-  }
+  };
 
   if (loading || !client) {
     return (
       <div className="flex h-64 items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-600 border-t-transparent" />
       </div>
-    )
+    );
   }
 
   return (
     <div className="space-y-6">
-      <button onClick={() => navigate('/clients')} className="flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+      <button
+        onClick={() => navigate('/clients')}
+        className="flex items-center gap-1.5 text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+      >
         <ArrowLeft className="h-4 w-4" /> Back to Clients
       </button>
 
@@ -107,15 +125,25 @@ export default function ClientDetails() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">{client.business_name}</h1>
+              <h1 className="text-xl font-bold text-gray-900 dark:text-gray-100">
+                {client.business_name}
+              </h1>
               <StatusBadge status={client.status} />
             </div>
-            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{client.business_category || 'No category'}</p>
+            <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              {client.business_category || 'No category'}
+            </p>
           </div>
           <div className="flex gap-2">
-            <button onClick={() => setFollowupOpen(true)} className="btn-secondary"><CalendarPlus className="h-4 w-4" /> Follow-up</button>
-            <button onClick={() => setEditOpen(true)} className="btn-secondary"><Pencil className="h-4 w-4" /> Edit</button>
-            <button onClick={() => setDeleteOpen(true)} className="btn-danger"><Trash2 className="h-4 w-4" /></button>
+            <button onClick={() => setFollowupOpen(true)} className="btn-secondary">
+              <CalendarPlus className="h-4 w-4" /> Follow-up
+            </button>
+            <button onClick={() => setEditOpen(true)} className="btn-secondary">
+              <Pencil className="h-4 w-4" /> Edit
+            </button>
+            <button onClick={() => setDeleteOpen(true)} className="btn-danger">
+              <Trash2 className="h-4 w-4" />
+            </button>
           </div>
         </div>
 
@@ -143,14 +171,23 @@ export default function ClientDetails() {
           </button>
         </div>
         {notes.length === 0 ? (
-          <EmptyState icon={StickyNote} title="No notes yet" description="Log calls, meetings, or important details here." />
+          <EmptyState
+            icon={StickyNote}
+            title="No notes yet"
+            description="Log calls, meetings, or important details here."
+          />
         ) : (
           <ul className="space-y-4">
             {notes.map((n) => (
-              <li key={n.id} className="flex gap-3 border-l-2 border-brand-200 dark:border-brand-800 pl-4">
+              <li
+                key={n.id}
+                className="flex gap-3 border-l-2 border-brand-200 dark:border-brand-800 pl-4"
+              >
                 <div>
                   <p className="text-sm text-gray-700 dark:text-gray-300">{n.message}</p>
-                  <p className="mt-0.5 text-xs text-gray-400">{n.date} at {n.time}</p>
+                  <p className="mt-0.5 text-xs text-gray-400">
+                    {n.date} at {n.time}
+                  </p>
                 </div>
               </li>
             ))}
@@ -158,7 +195,12 @@ export default function ClientDetails() {
         )}
       </div>
 
-      <ClientFormModal open={editOpen} onClose={() => setEditOpen(false)} client={client} onSaved={load} />
+      <ClientFormModal
+        open={editOpen}
+        onClose={() => setEditOpen(false)}
+        client={client}
+        onSaved={load}
+      />
 
       <ConfirmDialog
         open={deleteOpen}
@@ -169,7 +211,12 @@ export default function ClientDetails() {
         confirmLabel="Delete"
       />
 
-      <Modal open={noteOpen} onClose={() => setNoteOpen(false)} title="Add Note" maxWidth="max-w-md">
+      <Modal
+        open={noteOpen}
+        onClose={() => setNoteOpen(false)}
+        title="Add Note"
+        maxWidth="max-w-md"
+      >
         <textarea
           rows={4}
           className="input"
@@ -178,25 +225,45 @@ export default function ClientDetails() {
           onChange={(e) => setNoteText(e.target.value)}
         />
         <div className="mt-4 flex justify-end gap-3">
-          <button className="btn-secondary" onClick={() => setNoteOpen(false)}>Cancel</button>
+          <button className="btn-secondary" onClick={() => setNoteOpen(false)}>
+            Cancel
+          </button>
           <button className="btn-primary" onClick={handleAddNote} disabled={saving}>
             {saving ? 'Saving…' : 'Add Note'}
           </button>
         </div>
       </Modal>
 
-      <Modal open={followupOpen} onClose={() => setFollowupOpen(false)} title="Schedule Follow-up" maxWidth="max-w-md">
+      <Modal
+        open={followupOpen}
+        onClose={() => setFollowupOpen(false)}
+        title="Schedule Follow-up"
+        maxWidth="max-w-md"
+      >
         <div className="space-y-4">
           <div>
             <label className="label">Follow-up Date</label>
-            <input type="date" className="input" value={followupDate} onChange={(e) => setFollowupDate(e.target.value)} />
+            <input
+              type="date"
+              className="input"
+              value={followupDate}
+              onChange={(e) => setFollowupDate(e.target.value)}
+            />
           </div>
           <div>
             <label className="label">Reminder Note</label>
-            <textarea rows={3} className="input" placeholder="What to discuss or do" value={followupNote} onChange={(e) => setFollowupNote(e.target.value)} />
+            <textarea
+              rows={3}
+              className="input"
+              placeholder="What to discuss or do"
+              value={followupNote}
+              onChange={(e) => setFollowupNote(e.target.value)}
+            />
           </div>
           <div className="flex justify-end gap-3">
-            <button className="btn-secondary" onClick={() => setFollowupOpen(false)}>Cancel</button>
+            <button className="btn-secondary" onClick={() => setFollowupOpen(false)}>
+              Cancel
+            </button>
             <button className="btn-primary" onClick={handleAddFollowup} disabled={saving}>
               {saving ? 'Scheduling…' : 'Schedule'}
             </button>
@@ -204,7 +271,7 @@ export default function ClientDetails() {
         </div>
       </Modal>
     </div>
-  )
+  );
 }
 
 function InfoRow({ icon: Icon, label, value, isLink }) {
@@ -217,7 +284,14 @@ function InfoRow({ icon: Icon, label, value, isLink }) {
         <p className="text-xs font-medium text-gray-400">{label}</p>
         {value ? (
           isLink ? (
-            <a href={value} target="_blank" rel="noreferrer" className="text-sm font-medium text-brand-600 hover:underline">{value}</a>
+            <a
+              href={value}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium text-brand-600 hover:underline"
+            >
+              {value}
+            </a>
           ) : (
             <p className="text-sm font-medium text-gray-800 dark:text-gray-200">{value}</p>
           )
@@ -226,5 +300,5 @@ function InfoRow({ icon: Icon, label, value, isLink }) {
         )}
       </div>
     </div>
-  )
+  );
 }

@@ -1,47 +1,70 @@
-import { useForm } from 'react-hook-form'
-import { useEffect } from 'react'
-import toast from 'react-hot-toast'
-import Modal from './Modal'
-import { STATUS_OPTIONS } from './StatusBadge'
-import { createClient, updateClient } from '../api/services'
+import { useForm } from 'react-hook-form';
+import { useEffect } from 'react';
+import toast from 'react-hot-toast';
+import Modal from './Modal';
+import { STATUS_OPTIONS } from './StatusBadge';
+import { createClient, updateClient } from '../api/services';
 
 export default function ClientFormModal({ open, onClose, client, onSaved }) {
-  const { register, handleSubmit, reset, formState: { errors, isSubmitting } } = useForm()
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm();
 
   useEffect(() => {
     if (open) {
       reset(
         client || {
-          business_name: '', contact_person: '', phone_number: '', whatsapp_number: '',
-          email: '', business_category: '', city: '', website: '', notes: '', status: 'New Lead',
-        }
-      )
+          business_name: '',
+          contact_person: '',
+          phone_number: '',
+          whatsapp_number: '',
+          email: '',
+          business_category: '',
+          city: '',
+          website: '',
+          notes: '',
+          status: 'New Lead',
+        },
+      );
     }
-  }, [open, client, reset])
+  }, [open, client, reset]);
 
   const onSubmit = async (data) => {
     try {
       if (client) {
-        await updateClient(client.id, data)
-        toast.success('Client updated')
+        await updateClient(client.id, data);
+        toast.success('Client updated');
       } else {
-        await createClient(data)
-        toast.success('Client added')
+        await createClient(data);
+        toast.success('Client added');
       }
-      onSaved()
-      onClose()
+      onSaved();
+      onClose();
     } catch (err) {
-      toast.error(err.response?.data?.detail || 'Something went wrong')
+      toast.error(err.response?.data?.detail || 'Something went wrong');
     }
-  }
+  };
 
   return (
-    <Modal open={open} onClose={onClose} title={client ? 'Edit Client' : 'Add New Client'} maxWidth="max-w-2xl">
+    <Modal
+      open={open}
+      onClose={onClose}
+      title={client ? 'Edit Client' : 'Add New Client'}
+      maxWidth="max-w-2xl"
+    >
       <form onSubmit={handleSubmit(onSubmit)} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label className="label">Business Name *</label>
-          <input className="input" {...register('business_name', { required: 'Business name is required' })} />
-          {errors.business_name && <p className="mt-1 text-xs text-red-600">{errors.business_name.message}</p>}
+          <input
+            className="input"
+            {...register('business_name', { required: 'Business name is required' })}
+          />
+          {errors.business_name && (
+            <p className="mt-1 text-xs text-red-600">{errors.business_name.message}</p>
+          )}
         </div>
 
         <div>
@@ -50,7 +73,11 @@ export default function ClientFormModal({ open, onClose, client, onSaved }) {
         </div>
         <div>
           <label className="label">Business Category</label>
-          <input className="input" placeholder="e.g. Dental Clinic" {...register('business_category')} />
+          <input
+            className="input"
+            placeholder="e.g. Dental Clinic"
+            {...register('business_category')}
+          />
         </div>
 
         <div>
@@ -78,7 +105,11 @@ export default function ClientFormModal({ open, onClose, client, onSaved }) {
         <div>
           <label className="label">Status</label>
           <select className="input" {...register('status')}>
-            {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}
+            {STATUS_OPTIONS.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
           </select>
         </div>
 
@@ -88,12 +119,14 @@ export default function ClientFormModal({ open, onClose, client, onSaved }) {
         </div>
 
         <div className="flex justify-end gap-3 sm:col-span-2">
-          <button type="button" className="btn-secondary" onClick={onClose}>Cancel</button>
+          <button type="button" className="btn-secondary" onClick={onClose}>
+            Cancel
+          </button>
           <button type="submit" className="btn-primary" disabled={isSubmitting}>
             {isSubmitting ? 'Saving…' : client ? 'Save Changes' : 'Add Client'}
           </button>
         </div>
       </form>
     </Modal>
-  )
+  );
 }

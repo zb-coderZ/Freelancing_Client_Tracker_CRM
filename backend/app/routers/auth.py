@@ -4,9 +4,9 @@ from fastapi import APIRouter, HTTPException, status
 from pymongo.errors import DuplicateKeyError
 
 from app.database import users_collection
-from app.schemas.user import UserRegister, UserLogin, TokenResponse, UserOut
-from app.utils.security import hash_password, verify_password, create_access_token
+from app.schemas.user import TokenResponse, UserLogin, UserOut, UserRegister
 from app.utils.helpers import now_iso
+from app.utils.security import create_access_token, hash_password, verify_password
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 

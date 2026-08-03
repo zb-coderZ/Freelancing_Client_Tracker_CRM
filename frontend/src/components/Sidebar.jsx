@@ -1,19 +1,17 @@
-import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Users, CalendarClock, Settings, Zap, X } from 'lucide-react'
+import { NavLink } from 'react-router-dom';
+import { LayoutDashboard, Users, CalendarClock, Settings, Zap, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/clients', label: 'Clients', icon: Users },
   { to: '/followups', label: 'Follow-ups', icon: CalendarClock },
   { to: '/settings', label: 'Settings', icon: Settings },
-]
+];
 
 export default function Sidebar({ open, onClose }) {
   return (
     <>
-      {open && (
-        <div className="fixed inset-0 z-40 bg-gray-900/50 lg:hidden" onClick={onClose} />
-      )}
+      {open && <div className="fixed inset-0 z-40 bg-gray-900/50 lg:hidden" onClick={onClose} />}
       <aside
         className={`fixed inset-y-0 left-0 z-50 w-64 transform border-r border-gray-100 dark:border-navy-700 bg-white dark:bg-navy-900 transition-transform duration-200 lg:static lg:translate-x-0 ${
           open ? 'translate-x-0' : '-translate-x-full'
@@ -58,5 +56,5 @@ export default function Sidebar({ open, onClose }) {
         </div>
       </aside>
     </>
-  )
+  );
 }

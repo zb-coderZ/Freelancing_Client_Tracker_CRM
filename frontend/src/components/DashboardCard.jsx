@@ -4,7 +4,7 @@ export default function DashboardCard({ label, value, icon: Icon, accent = 'bran
     emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-400',
     amber: 'bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400',
     red: 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400',
-  }
+  };
 
   return (
     <div className="card flex items-center justify-between p-5 transition hover:shadow-card">
@@ -16,5 +16,5 @@ export default function DashboardCard({ label, value, icon: Icon, accent = 'bran
         <Icon className="h-5 w-5" />
       </div>
     </div>
-  )
+  );
 }

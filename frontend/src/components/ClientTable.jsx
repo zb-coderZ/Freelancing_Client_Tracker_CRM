@@ -1,9 +1,9 @@
-import { useNavigate } from 'react-router-dom'
-import { Trash2, Pencil, ArrowUpDown } from 'lucide-react'
-import StatusBadge from './StatusBadge'
+import { useNavigate } from 'react-router-dom';
+import { Trash2, Pencil, ArrowUpDown } from 'lucide-react';
+import StatusBadge from './StatusBadge';
 
 export default function ClientTable({ clients, onSort, sortBy, sortOrder, onDelete, onEdit }) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const columns = [
     { key: 'business_name', label: 'Business' },
@@ -11,9 +11,14 @@ export default function ClientTable({ clients, onSort, sortBy, sortOrder, onDele
     { key: 'city', label: 'City' },
     { key: 'status', label: 'Status' },
     { key: 'updated_at', label: 'Updated' },
-  ]
+  ];
 
-  const formatDate = (iso) => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
+  const formatDate = (iso) =>
+    new Date(iso).toLocaleDateString(undefined, {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    });
 
   return (
     <div className="overflow-x-auto">
@@ -42,13 +47,25 @@ export default function ClientTable({ clients, onSort, sortBy, sortOrder, onDele
               onClick={() => navigate(`/clients/${client.id}`)}
             >
               <td className="px-6 py-4">
-                <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{client.business_name}</p>
-                <p className="text-xs text-gray-500 dark:text-gray-400">{client.business_category || '—'}</p>
+                <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+                  {client.business_name}
+                </p>
+                <p className="text-xs text-gray-500 dark:text-gray-400">
+                  {client.business_category || '—'}
+                </p>
               </td>
-              <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{client.contact_person || '—'}</td>
-              <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">{client.city || '—'}</td>
-              <td className="px-6 py-4"><StatusBadge status={client.status} /></td>
-              <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">{formatDate(client.updated_at)}</td>
+              <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                {client.contact_person || '—'}
+              </td>
+              <td className="px-6 py-4 text-sm text-gray-600 dark:text-gray-300">
+                {client.city || '—'}
+              </td>
+              <td className="px-6 py-4">
+                <StatusBadge status={client.status} />
+              </td>
+              <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">
+                {formatDate(client.updated_at)}
+              </td>
               <td className="px-6 py-4">
                 <div className="flex justify-end gap-1" onClick={(e) => e.stopPropagation()}>
                   <button
@@ -70,5 +87,5 @@ export default function ClientTable({ clients, onSort, sortBy, sortOrder, onDele
         </tbody>
       </table>
     </div>
-  )
+  );
 }

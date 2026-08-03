@@ -1,12 +1,12 @@
 import secrets
 
-from fastapi import APIRouter, Depends
 from bson import ObjectId
+from fastapi import APIRouter, Depends
 
 from app.database import users_collection
 from app.dependencies import get_current_user
-from app.schemas.user import UserOut, UserUpdate
 from app.schemas.integration import ApiKeyOut
+from app.schemas.user import UserOut, UserUpdate
 
 router = APIRouter(prefix="/api/profile", tags=["Profile"])
 
@@ -41,16 +41,12 @@ async def get_api_key(current_user: dict = Depends(get_current_user)):
     api_key = current_user.get("api_key")
     if not api_key:
         api_key = secrets.token_hex(24)
-        await users_collection.update_one(
-            {"_id": ObjectId(current_user["id"])}, {"$set": {"api_key": api_key}}
-        )
+        await users_collection.update_one({"_id": ObjectId(current_user["id"])}, {"$set": {"api_key": api_key}})
     return ApiKeyOut(api_key=api_key)
 
 
 @router.post("/api-key/regenerate", response_model=ApiKeyOut)
 async def regenerate_api_key(current_user: dict = Depends(get_current_user)):
     api_key = secrets.token_hex(24)
-    await users_collection.update_one(
-        {"_id": ObjectId(current_user["id"])}, {"$set": {"api_key": api_key}}
-    )
+    await users_collection.update_one({"_id": ObjectId(current_user["id"])}, {"$set": {"api_key": api_key}})
     return ApiKeyOut(api_key=api_key)

@@ -1,13 +1,14 @@
-from fastapi import APIRouter, HTTPException, Depends, Query
-from bson import ObjectId
-from bson.errors import InvalidId
 from datetime import datetime, timezone
 from typing import Optional
 
-from app.database import followups_collection, clients_collection
+from bson import ObjectId
+from bson.errors import InvalidId
+from fastapi import APIRouter, Depends, HTTPException, Query
+
+from app.database import clients_collection, followups_collection
 from app.dependencies import get_current_user
 from app.schemas.followup import FollowUpCreate, FollowUpUpdate
-from app.utils.helpers import now_iso, serialize_id, log_activity
+from app.utils.helpers import log_activity, now_iso, serialize_id
 
 router = APIRouter(prefix="/api/followups", tags=["Follow-ups"])
 
@@ -51,9 +52,7 @@ async def list_followups(
 
 @router.post("", response_model=dict, status_code=201)
 async def create_followup(payload: FollowUpCreate, current_user: dict = Depends(get_current_user)):
-    client = await clients_collection.find_one({
-        "_id": to_object_id(payload.client_id), "owner_id": current_user["id"]
-    })
+    client = await clients_collection.find_one({"_id": to_object_id(payload.client_id), "owner_id": current_user["id"]})
     if not client:
         raise HTTPException(status_code=404, detail="Client not found")
 
@@ -67,9 +66,11 @@ async def create_followup(payload: FollowUpCreate, current_user: dict = Depends(
     doc["client_name"] = client["business_name"]
 
     await log_activity(
-        current_user["id"], "Follow-up Scheduled",
+        current_user["id"],
+        "Follow-up Scheduled",
         f"Follow-up set for '{client['business_name']}' on {payload.follow_up_date}",
-        payload.client_id, client["business_name"],
+        payload.client_id,
+        client["business_name"],
     )
     return serialize_id(doc)
 
@@ -87,9 +88,11 @@ async def update_followup(followup_id: str, payload: FollowUpUpdate, current_use
     if update_data.get("completed") is True and not existing.get("completed"):
         client = await clients_collection.find_one({"_id": ObjectId(existing["client_id"])})
         await log_activity(
-            current_user["id"], "Follow-up Completed",
+            current_user["id"],
+            "Follow-up Completed",
             f"Marked follow-up completed for '{client['business_name'] if client else 'client'}'",
-            existing["client_id"], client["business_name"] if client else None,
+            existing["client_id"],
+            client["business_name"] if client else None,
         )
 
     updated = await followups_collection.find_one({"_id": oid})

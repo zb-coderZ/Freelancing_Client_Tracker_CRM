@@ -3,7 +3,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from app.database import clients_collection
 from app.dependencies import get_user_by_api_key
 from app.schemas.integration import GoogleSheetsLeadIn
-from app.utils.helpers import now_iso, serialize_id, log_activity
+from app.utils.helpers import log_activity, now_iso, serialize_id
 
 router = APIRouter(prefix="/api/integrations", tags=["Integrations"])
 
@@ -22,10 +22,12 @@ async def receive_lead(payload: GoogleSheetsLeadIn, current_user: dict = Depends
     category = payload.business_category or payload.category
 
     # Skip creating a duplicate if a client with this business name already exists
-    existing = await clients_collection.find_one({
-        "owner_id": current_user["id"],
-        "business_name": {"$regex": f"^{business_name}$", "$options": "i"},
-    })
+    existing = await clients_collection.find_one(
+        {
+            "owner_id": current_user["id"],
+            "business_name": {"$regex": f"^{business_name}$", "$options": "i"},
+        }
+    )
     if existing:
         return {"status": "skipped", "reason": "duplicate", "client_id": str(existing["_id"])}
 
@@ -60,9 +62,11 @@ async def receive_lead(payload: GoogleSheetsLeadIn, current_user: dict = Depends
     doc["_id"] = result.inserted_id
 
     await log_activity(
-        current_user["id"], "Client Created",
+        current_user["id"],
+        "Client Created",
         f"New lead '{business_name}' captured automatically from Google Form",
-        str(result.inserted_id), business_name,
+        str(result.inserted_id),
+        business_name,
     )
 
     return {"status": "created", "client": serialize_id(doc)}

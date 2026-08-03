@@ -1,7 +1,7 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function Pagination({ page, totalPages, onPageChange }) {
-  if (totalPages <= 1) return null
+  if (totalPages <= 1) return null;
 
   return (
     <div className="flex items-center justify-between border-t border-gray-100 dark:border-navy-700 px-6 py-4">
@@ -26,5 +26,5 @@ export default function Pagination({ page, totalPages, onPageChange }) {
         </button>
       </div>
     </div>
-  )
+  );
 }

@@ -1,34 +1,46 @@
-import { useForm } from 'react-hook-form'
-import { useEffect } from 'react'
-import toast from 'react-hot-toast'
-import { useAuth } from '../context/AuthContext'
-import { updateProfile } from '../api/services'
+import { useForm } from 'react-hook-form';
+import { useEffect } from 'react';
+import toast from 'react-hot-toast';
+import { useAuth } from '../context/AuthContext';
+import { updateProfile } from '../api/services';
 
 export default function Profile() {
-  const { user, updateUser } = useAuth()
-  const { register, handleSubmit, reset, formState: { isSubmitting } } = useForm()
+  const { user, updateUser } = useAuth();
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { isSubmitting },
+  } = useForm();
 
   useEffect(() => {
-    if (user) reset({ full_name: user.full_name, business_name: user.business_name || '' })
-  }, [user, reset])
+    if (user) reset({ full_name: user.full_name, business_name: user.business_name || '' });
+  }, [user, reset]);
 
   const onSubmit = async (data) => {
     try {
-      const res = await updateProfile(data)
-      updateUser(res.data)
-      toast.success('Profile updated')
+      const res = await updateProfile(data);
+      updateUser(res.data);
+      toast.success('Profile updated');
     } catch {
-      toast.error('Failed to update profile')
+      toast.error('Failed to update profile');
     }
-  }
+  };
 
-  const initials = user?.full_name?.split(' ').map((n) => n[0]).slice(0, 2).join('').toUpperCase()
+  const initials = user?.full_name
+    ?.split(' ')
+    .map((n) => n[0])
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Profile</h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">Manage your personal information</p>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+          Manage your personal information
+        </p>
       </div>
 
       <div className="card p-6">
@@ -37,7 +49,9 @@ export default function Profile() {
             {initials}
           </div>
           <div>
-            <p className="text-base font-semibold text-gray-900 dark:text-gray-100">{user?.full_name}</p>
+            <p className="text-base font-semibold text-gray-900 dark:text-gray-100">
+              {user?.full_name}
+            </p>
             <p className="text-sm text-gray-500 dark:text-gray-400">{user?.email}</p>
           </div>
         </div>
@@ -62,5 +76,5 @@ export default function Profile() {
         </form>
       </div>
     </div>
-  )
+  );
 }

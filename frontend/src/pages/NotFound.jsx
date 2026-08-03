@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom'
-import { CompassIcon } from 'lucide-react'
+import { Link } from 'react-router-dom';
+import { CompassIcon } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -8,8 +8,12 @@ export default function NotFound() {
         <CompassIcon className="h-8 w-8 text-brand-600 dark:text-brand-400" />
       </div>
       <h1 className="text-5xl font-extrabold text-gray-900 dark:text-gray-100">404</h1>
-      <p className="mt-2 text-base text-gray-500 dark:text-gray-400">This page doesn't exist or has been moved.</p>
-      <Link to="/dashboard" className="btn-primary mt-6">Back to Dashboard</Link>
+      <p className="mt-2 text-base text-gray-500 dark:text-gray-400">
+        This page doesn't exist or has been moved.
+      </p>
+      <Link to="/dashboard" className="btn-primary mt-6">
+        Back to Dashboard
+      </Link>
     </div>
-  )
+  );
 }

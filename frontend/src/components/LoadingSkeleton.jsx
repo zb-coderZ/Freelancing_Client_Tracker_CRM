@@ -12,7 +12,7 @@ export function TableSkeleton({ rows = 6 }) {
         </div>
       ))}
     </div>
-  )
+  );
 }
 
 export function CardSkeleton({ count = 4 }) {
@@ -25,5 +25,5 @@ export function CardSkeleton({ count = 4 }) {
         </div>
       ))}
     </div>
-  )
+  );
 }

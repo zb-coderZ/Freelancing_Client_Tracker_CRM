@@ -1,15 +1,15 @@
-import { Search, SlidersHorizontal, X } from 'lucide-react'
-import { useState } from 'react'
-import { STATUS_OPTIONS } from './StatusBadge'
+import { Search, SlidersHorizontal, X } from 'lucide-react';
+import { useState } from 'react';
+import { STATUS_OPTIONS } from './StatusBadge';
 
 export default function SearchFilterBar({ filters, onChange }) {
-  const [showFilters, setShowFilters] = useState(false)
+  const [showFilters, setShowFilters] = useState(false);
 
-  const update = (key, value) => onChange({ ...filters, [key]: value })
+  const update = (key, value) => onChange({ ...filters, [key]: value });
 
-  const clearFilters = () => onChange({ search: '', status: '', category: '', city: '' })
+  const clearFilters = () => onChange({ search: '', status: '', category: '', city: '' });
 
-  const activeCount = ['status', 'category', 'city'].filter((k) => filters[k]).length
+  const activeCount = ['status', 'category', 'city'].filter((k) => filters[k]).length;
 
   return (
     <div className="card p-4">
@@ -23,10 +23,7 @@ export default function SearchFilterBar({ filters, onChange }) {
             onChange={(e) => update('search', e.target.value)}
           />
         </div>
-        <button
-          onClick={() => setShowFilters((s) => !s)}
-          className="btn-secondary relative"
-        >
+        <button onClick={() => setShowFilters((s) => !s)} className="btn-secondary relative">
           <SlidersHorizontal className="h-4 w-4" />
           Filters
           {activeCount > 0 && (
@@ -36,7 +33,10 @@ export default function SearchFilterBar({ filters, onChange }) {
           )}
         </button>
         {activeCount > 0 && (
-          <button onClick={clearFilters} className="flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+          <button
+            onClick={clearFilters}
+            className="flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+          >
             <X className="h-3.5 w-3.5" /> Clear
           </button>
         )}
@@ -46,10 +46,16 @@ export default function SearchFilterBar({ filters, onChange }) {
         <div className="mt-4 grid grid-cols-1 gap-3 border-t border-gray-100 dark:border-navy-700 pt-4 sm:grid-cols-3">
           <div>
             <label className="label">Status</label>
-            <select className="input" value={filters.status} onChange={(e) => update('status', e.target.value)}>
+            <select
+              className="input"
+              value={filters.status}
+              onChange={(e) => update('status', e.target.value)}
+            >
               <option value="">All statuses</option>
               {STATUS_OPTIONS.map((s) => (
-                <option key={s} value={s}>{s}</option>
+                <option key={s} value={s}>
+                  {s}
+                </option>
               ))}
             </select>
           </div>
@@ -74,5 +80,5 @@ export default function SearchFilterBar({ filters, onChange }) {
         </div>
       )}
     </div>
-  )
+  );
 }
