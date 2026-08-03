@@ -13,6 +13,7 @@ import DashboardLayout from './layouts/DashboardLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
+  let name="Zohaib"
   return (
     <>
       <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
