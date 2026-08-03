@@ -1,0 +1,78 @@
+name: ci-pipeline
+
+on:
+  push:
+    branches: ["main", "dev"]
+
+  pull_request:
+    branches: ["main", "dev"]
+
+
+jobs:
+
+  ci-pipeline:
+
+    runs-on: ubuntu-latest
+
+
+    steps:
+
+      # Checkout repository
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+
+      # Setup Python for FastAPI backend
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+
+      # Install backend dependencies
+      - name: Install backend dependencies
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+
+
+      # Backend lint
+      - name: Lint backend
+        working-directory: backend
+        run: |
+          ruff check .
+
+
+      # Setup Node for React frontend
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+
+      # Install frontend dependencies
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: |
+          npm ci
+
+
+      # Frontend lint
+      - name: Lint frontend
+        working-directory: frontend
+        run: |
+          npm run lint
+
+
+      # Build frontend Docker image
+      - name: Build frontend image
+        run: |
+          docker build -t freelance-frontend ./frontend
+
+
+      # Build backend Docker image
+      - name: Build backend image
+        run: |
+          docker build -t freelance-backend ./backend
